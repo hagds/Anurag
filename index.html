@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anurag | Elite Editor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+
+body{
+background:radial-gradient(circle at top,#0b2a18,#020805);
+color:white;
+overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+position:fixed;width:100%;height:100vh;
+background:black;display:flex;align-items:center;justify-content:center;
+z-index:9999;
+}
+.loader-text{color:#22c55e;font-size:24px;animation:pulse 1s infinite;}
+@keyframes pulse{0%{opacity:0.3}50%{opacity:1}100%{opacity:0.3}}
+
+canvas{position:fixed;width:100%;height:100%;z-index:1;pointer-events:none;}
+
+/* NAV */
+nav{
+display:flex;justify-content:space-between;
+padding:20px 40px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+position:sticky;top:0;z-index:10;
+}
+nav h2{color:#22c55e;}
+nav a{color:white;margin:0 10px;text-decoration:none;}
+
+/* HERO */
+.hero{
+height:100vh;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center;
+z-index:2;
+}
+.hero h1{
+font-size:60px;
+background:linear-gradient(90deg,#22c55e,#4ade80);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+/* BUTTON */
+.btn{
+padding:12px 30px;
+background:linear-gradient(45deg,#22c55e,#16a34a);
+border-radius:30px;
+color:white;text-decoration:none;
+margin-top:20px;
+transition:0.3s;
+}
+.btn:hover{transform:scale(1.1);box-shadow:0 0 20px #22c55e;}
+
+/* SECTION */
+section{padding:100px 20px;text-align:center;z-index:2;position:relative;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(50px);transition:1s;}
+.reveal.active{opacity:1;transform:translateY(0);}
+
+/* CARDS */
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-radius:15px;
+padding:25px;
+margin:10px;
+display:inline-block;
+width:260px;
+transition:0.4s;
+}
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(34,197,94,0.5);
+}
+
+/* THUMBNAILS */
+.thumb-grid{
+display:flex;flex-wrap:wrap;justify-content:center;gap:25px;
+}
+.thumb-card{
+overflow:hidden;border-radius:15px;width:330px;
+}
+.thumb-card img{width:100%;transition:0.5s;}
+.thumb-card:hover img{transform:scale(1.1);}
+
+/* VIDEO */
+.video-box{
+max-width:900px;margin:auto;border-radius:20px;
+overflow:hidden;box-shadow:0 0 30px rgba(34,197,94,0.4);
+}
+video{width:100%;}
+
+/* ⭐ REVIEWS PREMIUM */
+.review-wrapper{
+overflow:hidden;
+max-width:1000px;
+margin:auto;
+}
+
+.review-track{
+display:flex;
+gap:20px;
+animation:scrollReviews 15s linear infinite;
+}
+
+@keyframes scrollReviews{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+.review-card{
+min-width:300px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.review-card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(34,197,94,0.6);
+}
+
+.stars{
+color:gold;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;color:#888;}
+</style>
+</head>
+
+<body>
+
+<div id="loader"><div class="loader-text">Loading...</div></div>
+<canvas id="bg"></canvas>
+
+<nav>
+<h2>Anurag</h2>
+<div>
+<a href="#services">Services</a>
+<a href="#thumbnails">Work</a>
+<a href="#videos">Video</a>
+<a href="#reviews">Reviews</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1>Elite Editor</h1>
+<a href="#contact" class="btn">Hire Me</a>
+</div>
+
+<section id="services" class="reveal">
+<h2>Services</h2>
+<div class="card">Editing</div>
+<div class="card">Thumbnails</div>
+<div class="card">Websites</div>
+</section>
+
+<section id="thumbnails" class="reveal">
+<h2>My Thumbnails</h2>
+<div class="thumb-grid">
+<div class="thumb-card"><img src="mc.jpg"></div>
+<div class="thumb-card"><img src="roblox.jpg"></div>
+</div>
+</section>
+
+<section id="videos" class="reveal">
+<h2>My Edit</h2>
+<div class="video-box">
+<video controls>
+<source src="edit.mp4" type="video/mp4">
+</video>
+</div>
+</section>
+
+<!-- PREMIUM REVIEWS -->
+<section id="reviews" class="reveal">
+<h2>Client Reviews ⭐</h2>
+
+<div class="review-wrapper">
+<div class="review-track">
+
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"Crazy work 🔥 CTR boosted instantly!"</p>
+</div>
+
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"Best thumbnail designer I found!"</p>
+</div>
+
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"Fast delivery and pro quality."</p>
+</div>
+
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"Editing style is insane, loved it!"</p>
+</div>
+
+<!-- duplicate for smooth loop -->
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"Crazy work 🔥 CTR boosted instantly!"</p>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<section id="contact" class="reveal">
+<h2>Contact</h2>
+<p>Email: jerkergame@gmail.com</p>
+</section>
+
+<footer>© 2026 Anurag</footer>
+
+<script>
+
+// loader
+setTimeout(()=>loader.style.display="none",1200);
+
+// particles
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(34,197,94,0.7)";
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y+=1;
+if(p.y>canvas.height)p.y=0;
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+// reveal
+const reveals=document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+reveals.forEach(el=>{
+if(el.getBoundingClientRect().top < window.innerHeight-100){
+el.classList.add('active');
+}
+});
+});
+
+</script>
+
+</body>
+</html>
