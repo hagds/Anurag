@@ -103,43 +103,23 @@ overflow:hidden;box-shadow:0 0 30px rgba(34,197,94,0.4);
 }
 video{width:100%;}
 
-/* ⭐ REVIEWS PREMIUM */
-.review-wrapper{
-overflow:hidden;
-max-width:1000px;
-margin:auto;
-}
-
+/* REVIEWS */
+.review-wrapper{overflow:hidden;max-width:1000px;margin:auto;}
 .review-track{
-display:flex;
-gap:20px;
+display:flex;gap:20px;
 animation:scrollReviews 15s linear infinite;
 }
-
 @keyframes scrollReviews{
 0%{transform:translateX(0);}
 100%{transform:translateX(-50%);}
 }
-
 .review-card{
-min-width:300px;
-padding:25px;
-border-radius:20px;
+min-width:300px;padding:25px;border-radius:20px;
 background:rgba(255,255,255,0.05);
 backdrop-filter:blur(15px);
 border:1px solid rgba(255,255,255,0.1);
-transition:0.3s;
 }
-
-.review-card:hover{
-transform:scale(1.05);
-box-shadow:0 0 25px rgba(34,197,94,0.6);
-}
-
-.stars{
-color:gold;
-margin-bottom:10px;
-}
+.stars{color:gold;margin-bottom:10px;}
 
 /* FOOTER */
 footer{text-align:center;padding:20px;color:#888;}
@@ -155,6 +135,7 @@ footer{text-align:center;padding:20px;color:#888;}
 <h2>Anurag</h2>
 <div>
 <a href="#services">Services</a>
+<a href="#projects">Projects</a>
 <a href="#thumbnails">Work</a>
 <a href="#videos">Video</a>
 <a href="#reviews">Reviews</a>
@@ -174,6 +155,24 @@ footer{text-align:center;padding:20px;color:#888;}
 <div class="card">Websites</div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+<h2>Projects</h2>
+
+<div class="card">
+<a href="https://hagds.github.io/kawaiaurashop/" target="_blank" style="color:white;text-decoration:none;">
+🛍️ Kawaii Shop
+</a>
+</div>
+
+<div class="card">
+<a href="https://discord.com/oauth2/authorize?client_id=1506257919686082690&permissions=8&scope=bot" target="_blank" style="color:white;text-decoration:none;">
+🤖 Discord Bot
+</a>
+</div>
+
+</section>
+
 <section id="thumbnails" class="reveal">
 <h2>My Thumbnails</h2>
 <div class="thumb-grid">
@@ -191,42 +190,21 @@ footer{text-align:center;padding:20px;color:#888;}
 </div>
 </section>
 
-<!-- PREMIUM REVIEWS -->
 <section id="reviews" class="reveal">
 <h2>Client Reviews ⭐</h2>
-
 <div class="review-wrapper">
 <div class="review-track">
 
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>"Crazy work 🔥 CTR boosted instantly!"</p>
-</div>
+<div class="review-card"><div class="stars">★★★★★</div><p>"Crazy work 🔥"</p></div>
+<div class="review-card"><div class="stars">★★★★★</div><p>"Best editor!"</p></div>
+<div class="review-card"><div class="stars">★★★★★</div><p>"Fast + pro"</p></div>
+<div class="review-card"><div class="stars">★★★★★</div><p>"Loved it!"</p></div>
 
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>"Best thumbnail designer I found!"</p>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>"Fast delivery and pro quality."</p>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>"Editing style is insane, loved it!"</p>
-</div>
-
-<!-- duplicate for smooth loop -->
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>"Crazy work 🔥 CTR boosted instantly!"</p>
-</div>
+<!-- duplicate -->
+<div class="review-card"><div class="stars">★★★★★</div><p>"Crazy work 🔥"</p></div>
 
 </div>
 </div>
-
 </section>
 
 <section id="contact" class="reveal">
@@ -237,18 +215,15 @@ footer{text-align:center;padding:20px;color:#888;}
 <footer>© 2026 Anurag</footer>
 
 <script>
-
-// loader
 setTimeout(()=>loader.style.display="none",1200);
 
-// particles
 const canvas=document.getElementById("bg");
 const ctx=canvas.getContext("2d");
 canvas.width=window.innerWidth;
 canvas.height=window.innerHeight;
 
 let particles=[];
-for(let i=0;i<100;i++){
+for(let i=0;i<80;i++){
 particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
 }
 
@@ -266,7 +241,6 @@ requestAnimationFrame(draw);
 }
 draw();
 
-// reveal
 const reveals=document.querySelectorAll('.reveal');
 window.addEventListener('scroll',()=>{
 reveals.forEach(el=>{
@@ -275,7 +249,6 @@ el.classList.add('active');
 }
 });
 });
-
 </script>
 
 </body>
